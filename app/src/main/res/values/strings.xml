@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">EduShare</string>
+
+    <!-- Common -->
+    <string name="retry">Coba Lagi</string>
+    <string name="loading">Memuat data...</string>
+    <string name="empty_default_title">Belum Ada Data</string>
+    <string name="empty_default_desc">Data yang kamu cari belum tersedia saat ini.</string>
+    <string name="error_default_title">Terjadi Kesalahan</string>
+    <string name="error_default_desc">Tidak dapat terhubung ke server. Periksa koneksi internetmu.</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Jelajahi</string>
+    <string name="nav_upload">Unggah</string>
+    <string name="nav_saved">Tersimpan</string>
+    <string name="nav_profile">Profil</string>
+</resources>

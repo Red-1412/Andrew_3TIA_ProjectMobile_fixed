@@ -1,0 +1,181 @@
+================================================================================
+DAFTAR FITUR APLIKASI MOBILE EDUSHARE (ProjectUAS)
+Manfaat dan Keunggulan Setiap Fitur
+================================================================================
+
+1. SPLASH SCREEN & ONBOARDING INTERAKTIF
+   Komponen: SplashScreenActivity, OnboardingActivity, Onboarding1-3Fragment
+   Deskripsi:
+   Halaman pembuka dan 3 slide pengenalan aplikasi menggunakan ViewPager2
+   serta indikator halaman, lengkap dengan tombol "Lewati" dan penyimpanan
+   status onboarding pada SessionManager.
+   Manfaat:
+   - Memperkenalkan fungsi utama aplikasi kepada pengguna baru secara cepat.
+   - Menghindari tampilan onboarding berulang bagi pengguna yang sudah pernah
+     membukanya.
+   Keunggulan:
+   - Navigasi halus berbasis ViewPager2 dengan kontrol alur otomatis ke halaman
+     login setelah selesai.
+
+2. AUTENTIKASI & MANAJEMEN SESI PENGGUNA
+   Komponen: LoginActivity, RegisterActivity, AuthRepository, SupabaseAuthApi,
+             SessionManager
+   Deskripsi:
+   Sistem pendaftaran akun, masuk (login), dan keluar (logout) yang terhubung
+   ke layanan Supabase Auth, disertai penyimpanan sesi lokal (userId, nama,
+   email, token).
+   Manfaat:
+   - Menjaga keamanan akses data materi, bookmark, komentar, dan profil tiap
+     mahasiswa.
+   - Pengguna tidak perlu login ulang setiap kali membuka aplikasi.
+   Keunggulan:
+   - Terintegrasi langsung dengan backend cloud (Supabase) dan terkelola rapi
+     melalui layer Repository.
+
+3. BERANDA (HOME) DUAL-TAB & RINGKASAN BELAJAR
+   Komponen: HomeFragment, PublicMaterialsTabFragment, PopularMaterialAdapter,
+             MaterialAdapter
+   Deskripsi:
+   Tampilan beranda dengan sapaan personalisasi nama pengguna, banner
+   "Lanjutkan Membaca", daftar Materi Populer berdasarkan rating tertinggi,
+   filter chip mata kuliah (Semua, Pemrograman, Basis Data, Jaringan,
+   Statistika, Machine Learning), pengurutan materi, serta pull-to-refresh.
+   Manfaat:
+   - Memudahkan mahasiswa menemukan materi terbaik dan terbaru langsung dari
+     halaman utama.
+   - Mempercepat akses kembali ke materi yang terakhir dibaca.
+   Keunggulan:
+   - Menyediakan dua tab utama dalam satu layar ("Materi Publik" dan "Catatan
+     Pribadi") sehingga materi kolaboratif dan catatan personal terpisah rapi.
+
+4. CATATAN KULIAH PRIBADI OFFLINE (LOCAL DATABASE)
+   Komponen: PersonalNotesTabFragment, NoteFormActivity, AppDatabase, NoteDao,
+             NoteEntity, NoteRepository
+   Deskripsi:
+   Fitur pembuatan, pengeditan, pembacaan, dan penghapusan (CRUD) catatan
+   kuliah pribadi yang disimpan secara lokal menggunakan Room Database.
+   Manfaat:
+   - Mahasiswa dapat mencatat materi perkuliahan kapan saja, termasuk saat
+     tidak ada koneksi internet.
+   Keunggulan:
+   - Berjalan sepenuhnya offline dengan pembaruan daftar real-time menggunakan
+     Kotlin Flow serta dilengkapi dialog konfirmasi sebelum penghapusan.
+
+5. EKSPLORASI & PENCARIAN MATERI
+   Komponen: ExploreFragment, SearchResultActivity, ExploreMaterialAdapter
+   Deskripsi:
+   Halaman jelajah materi yang menyediakan fitur pencarian berdasarkan kata
+   kunci, filter tipe file, serta pengurutan hasil (misalnya Rating Tertinggi).
+   Manfaat:
+   - Mempercepat mahasiswa menemukan rangkuman, modul, atau latihan soal
+     spesifik sesuai kebutuhan mata kuliah.
+   Keunggulan:
+   - Pencarian dan penyaringan terstruktur langsung dari data Supabase REST API
+     sehingga hasil selalu relevan dan terurut.
+
+6. UNGGAH MATERI KOLABORATIF
+   Komponen: UploadFragment, UploadSuccessActivity, SupabaseStorageApi,
+             FileUtils
+   Deskripsi:
+   Fitur pemilihan dokumen dari perangkat (OpenDocument) dengan validasi
+   ukuran maksimal 20 MB, pengisian metadata (judul, mata kuliah, kategori:
+   Rangkuman, Catatan Kuliah, Latihan Soal, Modul Praktikum, Slide Presentasi,
+   Referensi), pengunggahan file ke Supabase Storage, dan konfirmasi sukses.
+   Manfaat:
+   - Memungkinkan mahasiswa berbagi materi kuliah secara mudah kepada komunitas
+     kampus.
+   Keunggulan:
+   - Validasi ukuran dan tipe file otomatis di sisi aplikasi sebelum diunggah,
+     sehingga mengurangi kegagalan upload dan menghemat kuota pengguna.
+
+7. DETAIL MATERI, KOMENTAR, RATING & BERBAGI
+   Komponen: MaterialDetailActivity, RateMaterialActivity, CommentAdapter
+   Deskripsi:
+   Halaman detail materi yang menampilkan informasi lengkap file, tombol baca
+   dokumen, bookmark, bagikan (Android Share Sheet), daftar komentar (bisa
+   hapus komentar milik sendiri), serta halaman khusus pemberian rating
+   bintang (1-5) dengan tag ulasan cepat (seperti Runtut, Mudah, Lengkap, UTS).
+   Manfaat:
+   - Memberikan gambaran kualitas materi sebelum diunduh atau dipelajari.
+   - Membangun diskusi dan umpan balik konstruktif antar mahasiswa.
+   Keunggulan:
+   - Tag ulasan cepat pada fitur rating membuat pengguna lebih mudah dan cepat
+     memberikan penilaian yang informatif.
+
+8. PEMBACA DOKUMEN TERINTEGRASI & PELACAKAN PROGRES BACA
+   Komponen: DocumentReaderActivity, ReadingProgressManager
+   Deskripsi:
+   Pembaca dokumen bawaan aplikasi yang mendukung file PDF (menggunakan
+   Android PdfRenderer dengan navigasi halaman Sebelumnya/Berikutnya), gambar
+   (melalui Glide), serta format dokumen lain melalui WebView Google Docs
+   Viewer, ditambah tombol buka di aplikasi eksternal. Progres halaman
+   terakhir disimpan otomatis per materi.
+   Manfaat:
+   - Mahasiswa dapat langsung membaca materi tanpa harus berpindah ke aplikasi
+     pembaca lain.
+   - Posisi halaman terakhir tidak hilang saat pembacaan dijeda.
+   Keunggulan:
+   - Multi-format viewer (PDF native, gambar, dokumen via WebView) dalam satu
+     layar dengan pencatatan progres baca otomatis.
+
+9. REFERENSI WIKIPEDIA TERINTEGRASI (IN-APP WEBVIEW)
+   Komponen: WebViewActivity
+   Deskripsi:
+   Peramban mini di dalam aplikasi yang langsung mengarahkan pencarian ke
+   Wikipedia Bahasa Indonesia berdasarkan nama mata kuliah atau judul materi
+   yang sedang dibuka, dilengkapi tombol muat ulang dan navigasi kembali.
+   Manfaat:
+   - Membantu mahasiswa mencari definisi atau referensi tambahan tanpa keluar
+     dari aplikasi EduShare.
+   Keunggulan:
+   - Pencarian kontekstual otomatis sesuai topik materi yang sedang dipelajari.
+
+10. MATERI TERSIMPAN (BOOKMARK)
+    Komponen: SavedFragment, SavedMaterialAdapter
+    Deskripsi:
+    Daftar materi yang ditandai (bookmark) oleh pengguna, dilengkapi fitur
+    pencarian di daftar tersimpan, filter kategori, pengurutan, dan hapus
+    bookmark.
+    Manfaat:
+    - Mengumpulkan materi penting atau bahan ujian (UTS/UAS) di satu tempat
+      agar mudah diakses kembali.
+    Keunggulan:
+    - Sinkron dengan akun pengguna di Supabase dan tetap memiliki filter serta
+      pencarian internal agar koleksi banyak tetap rapi.
+
+11. NOTIFIKASI AKTIVITAS
+    Komponen: NotificationActivity, NotificationAdapter
+    Deskripsi:
+    Menampilkan daftar pembaruan terkait materi dan ulasan dari backend,
+    serta mendukung penandaan notifikasi sebagai sudah dibaca.
+    Manfaat:
+    - Membantu pengguna tetap terinformasi terhadap interaksi atau pembaruan
+      terbaru pada materi di EduShare.
+    Keunggulan:
+    - Terintegrasi di top navbar berbagai halaman utama untuk akses cepat,
+      dengan pembaruan status baca langsung ke server.
+
+12. PROFIL MAHASISWA, PROFIL KONTRIBUTOR & PENGATURAN
+    Komponen: ProfileFragment, EditProfileActivity, UserProfileActivity,
+              SettingsActivity, ProfileMaterialAdapter
+    Deskripsi:
+    Halaman profil untuk melihat data diri, mengedit profil, mengelola materi
+    yang pernah diunggah (termasuk menghapus materi), melihat profil pengguna
+    lain, serta halaman pengaturan (pengaturan notifikasi, FAQ, kebijakan
+    privasi, syarat & ketentuan, info versi aplikasi, dan logout).
+    Manfaat:
+    - Memudahkan pengelolaan identitas akademik dan portofolio materi yang telah
+      dibagikan.
+    Keunggulan:
+    - Kontributor lain dapat dilihat profilnya untuk membangun kredibilitas,
+      sementara seluruh manajemen akun terpusat pada halaman pengaturan yang
+      bersih dan konsisten.
+
+================================================================================
+Arsitektur & Keunggulan Teknis Pendukung:
+- Dibangun dengan Kotlin, ViewBinding, dan pola Repository + State UI
+  (Loading, Empty, Error dengan tombol Coba Lagi).
+- Hybrid Storage: Cloud backend menggunakan Supabase (Auth, REST API, Storage)
+  dipadukan dengan penyimpanan lokal menggunakan Room Database dan
+  SharedPreferences.
+================================================================================

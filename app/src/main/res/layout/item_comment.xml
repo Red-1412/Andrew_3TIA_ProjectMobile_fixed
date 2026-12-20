@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_sm"
+    android:background="@drawable/bg_glass_card"
+    android:padding="@dimen/spacing_md">
+
+    <TextView
+        android:id="@+id/tvCommentAuthor"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/spacing_sm"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="Siti Rahma"
+        android:textColor="@color/slate_900"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/tvCommentRating"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvCommentRating"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/spacing_xs"
+        android:background="@drawable/bg_pill_rating"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="2dp"
+        android:text="★ 5"
+        android:textColor="@color/amber_800"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/tvCommentAuthor"
+        app:layout_constraintEnd_toStartOf="@id/btnDeleteComment"
+        app:layout_constraintTop_toTopOf="@id/tvCommentAuthor" />
+
+    <ImageButton
+        android:id="@+id/btnDeleteComment"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:background="@drawable/bg_circle_surface"
+        android:contentDescription="Hapus komentar"
+        android:padding="5dp"
+        android:src="@drawable/ic_delete"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/tvCommentAuthor"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvCommentAuthor"
+        app:tint="@color/red_500" />
+
+    <TextView
+        android:id="@+id/tvCommentContent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:lineSpacingMultiplier="1.25"
+        android:text="Penjelasannya sangat runut dan mudah dipahami!"
+        android:textColor="@color/slate_700"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCommentAuthor" />
+
+    <TextView
+        android:id="@+id/tvCommentDate"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="2 hari lalu"
+        android:textColor="@color/slate_500"
+        android:textSize="11sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCommentContent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/stateLoadingRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/spacing_lg">
+
+    <!-- Status Pill Row -->
+    <LinearLayout
+        android:id="@+id/skeletonStatusRow"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_glass"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp">
+
+            <View
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_circle_primary" />
+
+            <TextView
+                android:id="@+id/tvLoadingMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Memuat data perkuliahan terbaru..."
+                android:textColor="@color/slate_700"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_brand"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="Live Shimmer"
+            android:textColor="@color/brand_600"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Skeleton Quick Resume Card -->
+    <LinearLayout
+        android:id="@+id/skeletonBanner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:background="@drawable/bg_card_rounded"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_lg"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/skeletonStatusRow">
+
+        <View
+            android:layout_width="120dp"
+            android:layout_height="12dp"
+            android:background="@drawable/bg_skeleton_block" />
+
+        <View
+            android:layout_width="220dp"
+            android:layout_height="20dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_skeleton_block" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:background="@drawable/bg_skeleton_block" />
+    </LinearLayout>
+
+    <!-- Skeleton Chips Row -->
+    <LinearLayout
+        android:id="@+id/skeletonChips"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/skeletonBanner">
+
+        <View
+            android:layout_width="88dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_skeleton_block" />
+
+        <View
+            android:layout_width="96dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:background="@drawable/bg_skeleton_block" />
+
+        <View
+            android:layout_width="84dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:background="@drawable/bg_skeleton_block" />
+    </LinearLayout>
+
+    <!-- Skeleton Material Card 1 -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/skeletonCard1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:background="@drawable/bg_card_rounded"
+        android:padding="@dimen/spacing_lg"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/skeletonChips">
+
+        <View
+            android:id="@+id/sk1Icon"
+            android:layout_width="48dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_skeleton_block"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/sk1Title"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="@dimen/spacing_md"
+            android:layout_marginEnd="@dimen/spacing_xl"
+            android:background="@drawable/bg_skeleton_block"
+            app:layout_constraintEnd_toStartOf="@id/sk1Bookmark"
+            app:layout_constraintStart_toEndOf="@id/sk1Icon"
+            app:layout_constraintTop_toTopOf="@id/sk1Icon" />
+
+        <View
+            android:id="@+id/sk1Sub"
+            android:layout_width="140dp"
+            android:layout_height="12dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_skeleton_block"
+            app:layout_constraintStart_toStartOf="@id/sk1Title"
+            app:layout_constraintTop_toBottomOf="@id/sk1Title" />
+
+        <View
+            android:id="@+id/sk1Bookmark"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/bg_skeleton_block"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Skeleton Material Card 2 -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/skeletonCard2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:background="@drawable/bg_card_rounded"
+        android:padding="@dimen/spacing_lg"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/skeletonCard1">
+
+        <View
+            android:id="@+id/sk2Icon"
+            android:layout_width="48dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_skeleton_block"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/sk2Title"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="@dimen/spacing_md"
+            android:layout_marginEnd="@dimen/spacing_2xl"
+            android:background="@drawable/bg_skeleton_block"
+            app:layout_constraintEnd_toStartOf="@id/sk2Bookmark"
+            app:layout_constraintStart_toEndOf="@id/sk2Icon"
+            app:layout_constraintTop_toTopOf="@id/sk2Icon" />
+
+        <View
+            android:id="@+id/sk2Sub"
+            android:layout_width="120dp"
+            android:layout_height="12dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_skeleton_block"
+            app:layout_constraintStart_toStartOf="@id/sk2Title"
+            app:layout_constraintTop_toBottomOf="@id/sk2Title" />
+
+        <View
+            android:id="@+id/sk2Bookmark"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/bg_skeleton_block"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Skeleton Material Card 3 -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/skeletonCard3"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:background="@drawable/bg_card_rounded"
+        android:padding="@dimen/spacing_lg"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/skeletonCard2">
+
+        <View
+            android:id="@+id/sk3Icon"
+            android:layout_width="48dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_skeleton_block"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/sk3Title"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="@dimen/spacing_md"
+            android:layout_marginEnd="@dimen/spacing_lg"
+            android:background="@drawable/bg_skeleton_block"
+            app:layout_constraintEnd_toStartOf="@id/sk3Bookmark"
+            app:layout_constraintStart_toEndOf="@id/sk3Icon"
+            app:layout_constraintTop_toTopOf="@id/sk3Icon" />
+
+        <View
+            android:id="@+id/sk3Sub"
+            android:layout_width="160dp"
+            android:layout_height="12dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_skeleton_block"
+            app:layout_constraintStart_toStartOf="@id/sk3Title"
+            app:layout_constraintTop_toBottomOf="@id/sk3Title" />
+
+        <View
+            android:id="@+id/sk3Bookmark"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/bg_skeleton_block"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
